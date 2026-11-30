@@ -1,9 +1,11 @@
 export async function affichagePlants(){
     const plants = document.querySelector("#plants");
+    if (!plants) return;
     try{
         const response = await fetch("plants.json");
         const data = await response.json();
         plants.textContent ="";
+
 
         for(const plant of data.plants){
             const article = document.createElement("article");
