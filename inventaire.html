@@ -20,22 +20,33 @@
 </head>
 
 <body>
-  <div class="flex min-h-screen w-full">
+  
+     <div class="flex min-h-screen w-full flex-col md:flex-row">
 
-    <aside id="aside" class="w-[200px] shrink-0 bg-[#2E7D32] text-white">
-      <div class="mb-8 mt-7 p-6">
-        <h2 class="text-xl font-bold">FloraDesk</h2>
-      </div>
+    <header class="bg-[#2E7D32] p-4 text-white md:hidden">
+        <div class="flex items-center justify-between">
+            <h2 class="text-xl font-bold">FloraDesk</h2>
 
-      <nav class="flex flex-col gap-2 px-4">
-        <a href="index.html" class="rounded-lg p-3 hover:bg-[#43A047]">
-          Tableau de bord
-        </a>
-        <a href="inventaire.html" class="rounded-lg p-3 hover:bg-[#43A047]">
-          Inventaire
-        </a>
-      </nav>
-    </aside>
+            <button id="menu" type="button" class="rounded-lg p-2 text-2xl hover:bg-[#43A047]">☰</button>
+        </div>
+
+        <nav id="mobileNav" class="mt-4 hidden flex-col gap-2">
+            <a href="index.html" class="rounded-lg p-3 hover:bg-[#43A047]">Tableau de bord</a>
+            <a href="inventaire.html" class="rounded-lg p-3 hover:bg-[#43A047]">Inventaire</a>
+        </nav>
+  </header>
+
+  <aside id="aside" class="hidden w-[200px] shrink-0 bg-[#2E7D32] text-white md:block">
+        <div class="mb-8 mt-7 p-6">
+            <h2 class="text-xl font-bold">FloraDesk</h2>
+        </div>
+
+        <nav class="flex flex-col gap-2 px-4">
+            <a href="index.html" class="rounded-lg p-3 hover:bg-[#43A047]">Tableau de bord</a>
+            <a href="inventaire.html" class="rounded-lg p-3 hover:bg-[#43A047]">Inventaire</a>
+        </nav>
+  </aside>
+
 
     <main class="min-w-0 flex-1 p-6">
         <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
@@ -58,5 +69,6 @@
     </main>
 
   </div>
+  <script type="module" src="./main.js"></script>
 </body>
 </html>
