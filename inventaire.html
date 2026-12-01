@@ -95,6 +95,9 @@
 
             </form>
         </dialog>
+        <dialog id>
+
+        </dialog>
         <div id="recherchePlants" class="flex justify-center gap-6 ">
             <div class="mb-6">
                 <input type="search" id="recherche" placeholder="Rechercher une plante ..." class="w-full rounded-xl border border-stone-300 bg-white px-4 py-3">
@@ -116,6 +119,14 @@
         <section id="plants" class="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
             
         </section>
+
+        <dialog id="dialogueGestion" class="w-[90%] max-w-md rounded-2xl border border-[#DEDCCB] bg-white p-0 text-[#173328] shadow-2xl backdrop:bg-black/50">
+            <div class="flex justify-center gap-3 m-10">
+                <button id="AnnulerGestion" type="button" class="rounded-xl border border-[#DEDCCB] bg-[#2E7D32] text-white px-5 py-3 hover:bg-[#43A047]">Annuler</button>
+                <button id="ConfirmerGestion" type="button" class="rounded-xl border border-[#DEDCCB] bg-[#2E7D32] text-white px-5 py-3 hover:bg-[#43A047]">Confirmer</button>
+            </div>
+        </dialog>
+        
         <div id="aucunPlante" class="hidden mt-6">
             <div class="flex min-h-[320px] w-full flex-col items-center justify-center rounded-[10px] border-2 bg-[#F0F8FF] p-6 text-center">
                 <h2 class="text-xl text-center font-bold text-[#122B50]">Aucune plante pour le moment</h2>
