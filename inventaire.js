@@ -1,16 +1,10 @@
-export async function affichagePlants(){
+export  function affichagePlants(plantsData){
     const plants = document.querySelector("#plants");
     if (!plants) return;
-    try{
-        const response = await fetch("plants.json");
-        const data = await response.json();
-        plants.textContent ="";
-        if (!response.ok) {
-            throw new Error("Impossible de charger plants.json");
-        }
+    
 
 
-        for(const plant of data.plants){
+        for(const plant of plantsData){
             const article = document.createElement("article");
             article.className="flex gap-4 rounded-2xl border border-[#DEDCCB] bg-[#F0F8FF] p-4 text-[#173328]"
             const image = document.createElement("img");
@@ -60,8 +54,4 @@ export async function affichagePlants(){
         }
 
         
-    }catch (error){
-        alert("Erreur lors du chargement des plantes.");
-
     }
-}
