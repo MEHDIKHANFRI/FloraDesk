@@ -4,6 +4,7 @@ export async function affichageTableBord() {
         const Refvalue = document.querySelector("#Refvalue")
         const stockValue = document.querySelector("#stockValue");
         const stockTotal = document.querySelector("#stockTotal");
+        if (!Refvalue) return;
 
         const response = await fetch ("plants.json")
         

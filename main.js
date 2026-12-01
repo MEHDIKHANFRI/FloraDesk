@@ -6,3 +6,6 @@ affichagePlants();
 
 import { affichageTableBord } from "./Tableau-bord.js";
 affichageTableBord();
+
+import { dialogue } from "./dialogue.js";
+dialogue();

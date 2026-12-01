@@ -51,8 +51,51 @@
     <main class="min-w-0 flex-1 p-6 md:ml-[200px]">
         <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
             <h1 class="mb-8 text-4xl font-bold">Inventaire des plantes</h1>
-            <button id="ajouter" class="rounded-lg bg-[#2E7D32] px-5 py-3 font-semibold text-white hover:bg-[#43A047]">+ Ajouter une plante</button>
+            <button id="ouvrirDialogue" class="rounded-lg bg-[#2E7D32] px-5 py-3 font-semibold text-white hover:bg-[#43A047]">+ Ajouter une plante</button>
         </div>
+
+        <dialog id="dialogPlante" class="w-[90%] max-w-2xl rounded-2xl border-2 text-[#173328] shadow-2xl backdrop:bg-black/50">
+            <form id="formPlante" class="p-4">
+                <div class="flex justify-between">
+                    <h3 id="titreDialogue" class="text-2xl font-bold">Ajouter une plante</h3>
+                    <button id="fermerDialog" type="button" class="rounded-xl border border-[#DEDCCB] px-5 py-3 hover:bg-gray-50">Fermer</button>
+
+                </div>
+                <div class="grid gap-4 sm:grid-cols-2 mt-4">
+                    <label for="nomTitre" class="rounded-lg border border-[#DEDCCB] px-3 py-2 text-center font-medium text-[#173328]">Nom plante</label>
+                    <input type="text" id="nomTitre" class="rounded-xl border border-[#DEDCCB] bg-white px-4 py-3" placeholder="Nom plante" required>
+                    <label for="scientifique" class="rounded-lg border border-[#DEDCCB] px-3 py-2 text-center font-medium text-[#173328]">Nom scientifique</label>
+                    <input type="text" id="scientifique" class="rounded-xl border border-[#DEDCCB] bg-white px-4 py-3" placeholder="Nom scientifique" required>
+
+                    <label for="Catégorie" class="rounded-lg border border-[#DEDCCB] px-3 py-2 text-center font-medium text-[#173328]">Catégorie</label>
+                    <select name="Catégorie" id="Catégorie" class="rounded-xl border border-[#DEDCCB] bg-white px-4 py-3" required>
+                        <option value="">Choisir une catégorie</option>
+                        <option value="Plante ornementale">Plante ornementale</option>
+                        <option value="Plante d'intérieur">Plante d'intérieur</option>
+                        <option value="Aromatique">Aromatique</option>
+                        <option value="Arbre fruitier">Arbre fruitier</option>
+                        <option value="Succulente">Succulente</option>
+                    </select>
+
+                    <label for="QuantiteForm" class="rounded-lg border border-[#DEDCCB] px-3 py-2 text-center font-medium text-[#173328]">Quantite</label>
+                    <input type="number" min="0" step="1" id="QuantiteForm" placeholder="Ex : 15" class="rounded-xl border border-[#DEDCCB] px-4 py-3" required>
+
+                    <label for="prix" class="rounded-lg border border-[#DEDCCB] px-3 py-2 text-center font-medium text-[#173328]">Prix unitaire (DH)</label>
+                    <input type="number" min="0" step="1" id="prix" placeholder="Ex : 50dh" class="rounded-xl border border-[#DEDCCB] px-4 py-3" required>
+
+                    <label for="image" class="rounded-lg border border-[#DEDCCB] px-3 py-2 text-center font-medium text-[#173328]">URL de l'image</label>
+                    <input type="url" id="image" placeholder="https://exemple.com/plante.jpg" class="rounded-xl border border-[#DEDCCB] px-4 py-3">
+                </div>
+
+                <div class="mt-6 flex justify-end gap-3 sm:flex-row">
+                    <button id="AnnulerDialog" type="button" class="rounded-xl border border-[#DEDCCB] px-5 py-3 hover:bg-gray-50">Annuler</button>
+                    <button id="enrgistrer" type="submit" class="rounded-xl bg-[#2E7D32] px-5 py-3 font-semibold text-white hover:bg-[#256528]">Enregistrer la plante</button>
+                    
+                </div>
+
+            </form>
+        </dialog>
+
         <div class="mb-6">
             <label for="recherche" class="mb-2">Rechercher une plante</label>
             <input type="search" id="recherche" placeholder="Rechercher une plante ..." class="w-full rounded-xl border border-stone-300 bg-white px-4 py-3">

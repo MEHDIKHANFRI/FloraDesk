@@ -17,6 +17,7 @@ export async function affichagePlants(){
 
             const infos = document.createElement("div");
             infos.className = "flex flex-1 flex-col items-start";
+            
             const titre = document.createElement("h3");
             titre.textContent= plant.name;
             titre.className = "text-xl font-bold";
