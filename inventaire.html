@@ -95,10 +95,23 @@
 
             </form>
         </dialog>
+        <div id="recherchePlants" class="flex justify-center gap-6 ">
+            <div class="mb-6">
+                <input type="search" id="recherche" placeholder="Rechercher une plante ..." class="w-full rounded-xl border border-stone-300 bg-white px-4 py-3">
+            </div>
+            <div class="mb-6">
+                    <select name="Catégorie" id="Catégorie" class="rounded-xl border border-[#DEDCCB] bg-white px-4 py-3" required>
+                        <option value="">Choisir une catégorie</option>
+                        <option value="Plante ornementale">Plante ornementale</option>
+                        <option value="Plante d'intérieur">Plante d'intérieur</option>
+                        <option value="Aromatique">Aromatique</option>
+                        <option value="Arbre fruitier">Arbre fruitier</option>
+                        <option value="Succulente">Succulente</option>
+                    </select>
+            </div>
+            <div class="mb-6">
 
-        <div class="mb-6">
-            <label for="recherche" class="mb-2">Rechercher une plante</label>
-            <input type="search" id="recherche" placeholder="Rechercher une plante ..." class="w-full rounded-xl border border-stone-300 bg-white px-4 py-3">
+            </div>
         </div>
         <section id="plants" class="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
             

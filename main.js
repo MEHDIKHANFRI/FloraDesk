@@ -9,3 +9,6 @@ affichageTableBord();
 
 import { dialogue } from "./dialogue.js";
 dialogue();
+
+import { validation } from "./validation.js";
+validation();

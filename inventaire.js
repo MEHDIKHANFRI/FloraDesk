@@ -5,6 +5,9 @@ export async function affichagePlants(){
         const response = await fetch("plants.json");
         const data = await response.json();
         plants.textContent ="";
+        if (!response.ok) {
+            throw new Error("Impossible de charger plants.json");
+        }
 
 
         for(const plant of data.plants){
