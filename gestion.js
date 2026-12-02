@@ -1,28 +1,81 @@
+export function ajouter(plants , affichagePlants , validation){
+    const form = document.querySelector("#formPlante");
+    const dialogue = document.querySelector("#dialogPlante");
+    const nom = document.querySelector ("#nomTitre");
+    const scientifique = document.querySelector("#scientifique");
+    
+    form.addEventListener("submit", e=>{
+        e.preventDefault();
+
+         if(!validation(plants)) return;
+
+         const id = form.dataset.id;
+
+        const nouvellePlante = {
+            name: document.querySelector("#nomTitre").value.trim(),
+            scientificName: document.querySelector("#scientifique").value.trim(),
+            category: document.querySelector("#Catégorie").value,
+            quantity: Number(document.querySelector("#QuantiteForm").value),
+            price: Number(document.querySelector("#prix").value),
+            image: document.querySelector("#image").value
+        };
+        if(id){
+            const plante = plants.find(item => String(item.id)=== id);
+            plante.name = nouvellePlante.name;
+            plante.scientificName = nouvellePlante.scientificName;
+            plante.category = nouvellePlante.category;
+            plante.quantity = nouvellePlante.quantity;
+            plante.price = nouvellePlante.price;
+            plante.image = nouvellePlante.image;
+            alert("La plante a été modofieé.")
+        }else{
+            nouvellePlante.id = Date.now();
+            plants.push(nouvellePlante);
+            alert("La plante a été ajoutée.")
+        }
+
+        delete form.dataset.id;
+        affichagePlants(plants);
+        form.reset();
+        dialogue.close();
+    })
+    
+}
+
  export function supprimer(plants , affichagePlants){
     const plantsContainer = document.querySelector("#plants")
-    const supprimer = document.querySelector(".supprimer");
     const dialogueGestion = document.querySelector("#dialogueGestion");
     const AnnulerGestion = document.querySelector("#AnnulerGestion");
     const ConfirmerGestion = document.querySelector("#ConfirmerGestion");
-    let indexSupprimer = null
+    let idSupprimer = null;
 
     plantsContainer.addEventListener("click", e=>{
         const button = e.target.closest(".supprimer");
         if (!button) return;
-        indexSupprimer  = Number(button.dataset.index);
+        
+        idSupprimer = button.dataset.id
         dialogueGestion.showModal();
     
     })
     AnnulerGestion.addEventListener("click", e=>{
+        idSupprimer = null;
         dialogueGestion.close();
     })
     ConfirmerGestion.addEventListener("click" , e=>{
-        e.preventDefault();
-        plants.splice(indexSupprimer,1);
+        const plantesRestantes = plants.filter(
+          (plante) => String(plante.id) !== idSupprimer
+        );
+
+        plants.length = 0;
+
+        for (const plante of plantesRestantes) {
+          plants.push(plante);
+        }
+
         affichagePlants(plants);
-        indexSupprimer=null;
+        idSupprimer = null;
         dialogueGestion.close();
-    })
+        })
 }
 export function modifier(plants){
     const container = document .querySelector("#plants");
@@ -33,25 +86,18 @@ export function modifier(plants){
         const button = e.target.closest(".modifier");
         if(!button) return;
 
-        const index = Number(button.dataset.index);
-        const id = button.dataset.id;
-        let plant;
+        const plante = plants.find((item) => String(item.id) === button.dataset.id);
+    
+        if (!plante) return;
 
-        for(const item of plants){
-            if(item.id== id){
-                plant = item
-                break
-            }
-        }
+        document.querySelector("#nomTitre").value = plante.name;
+        document.querySelector("#scientifique").value = plante.scientificName;
+        document.querySelector("#Catégorie").value = plante.category;
+        document.querySelector("#QuantiteForm").value = plante.quantity;
+        document.querySelector("#prix").value = plante.price;
+        document.querySelector("#image").value = plante.image;
 
-        document.querySelector("#nomTitre").value = plant.name;
-        document.querySelector("#scientifique").value = plant.scientificName;
-        document.querySelector("#Catégorie").value = plant.category;
-        document.querySelector("#QuantiteForm").value = plant.quantity;
-        document.querySelector("#prix").value = plant.price;
-        document.querySelector("#image").value = plant.image;
-
-        form.dataset.id = id;
+        form.dataset.id = plante.id;
         const titreDialogue = document.querySelector("#titreDialogue");
         titreDialogue.textContent="Modifier une plante";
         dialog.showModal();

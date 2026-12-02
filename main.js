@@ -15,8 +15,8 @@ import { dialogue } from "./dialogue.js";
 dialogue();
 
 import { validation } from "./validation.js";
-validation(plants,affichagePlants);
+import {ajouter, modifier, supprimer } from "./gestion.js";
 
-import {modifier, supprimer } from "./gestion.js";
+ajouter(plants,  affichagePlants, validation);
 modifier(plants);
 supprimer(plants,affichagePlants);

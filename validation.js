@@ -3,37 +3,22 @@ export function validation( plants, affichagePlants){
     const scientifique = document.querySelector("#scientifique");
     const formPlante = document.querySelector("#formPlante");
     const regex = /^[A-Za-zÀ-ÿ ]+$/ ;
-    formPlante.addEventListener("submit", e=>{
-        e.preventDefault();
+    
         if (!regex.test(nom.value.trim())) {
         alert("Le nom de la plante contient des caractères invalides.");
-        return;
+        return false;
         }
         if(!regex.test(scientifique.value.trim())){
             alert("Le scientifique de la plante contient des caractères invalides");
-            return;
+            return false;
         }
 
-        const id = formPlante.dataset.id;
-
-        
-
-    const nouvellePlante = {
-      id: Date.now(),
-      name: nom.value.trim(),
-      scientificName: scientifique.value.trim(),
-      category: document.querySelector("#Catégorie").value,
-      quantity: Number(document.querySelector("#QuantiteForm").value),
-      price: Number(document.querySelector("#prix").value),
-      image: document.querySelector("#image").value
-    };
-
-    plants.push(nouvellePlante);
-    affichagePlants(plants);
-
-    alert("La plante a été ajoutée.");
-    formPlante.reset();
-    document.querySelector("#dialogPlante").close();
-              })
-
+        for (const plant of plants) {
+          const nomDouble = plant.name.toLowerCase() === nom.value.trim().toLowerCase();
+          if (nomDouble && String(plant.id) !== formPlante.dataset.id) {
+          alert("Cette plante existe déjà.");
+          return false;
+        }
+      }
+      return true
 }
