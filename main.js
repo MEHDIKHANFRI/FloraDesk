@@ -20,3 +20,6 @@ import {ajouter, modifier, supprimer } from "./gestion.js";
 ajouter(plants,  affichagePlants, validation);
 modifier(plants);
 supprimer(plants,affichagePlants);
+
+import{filter} from "./filtrage.js"
+filter(plants);
