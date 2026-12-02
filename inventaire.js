@@ -8,7 +8,7 @@ export  function affichagePlants(plantsData){
 
         for(const plant of plantsData){
             const article = document.createElement("article");
-            article.className="flex gap-4 rounded-2xl border border-[#DEDCCB] bg-[#F0F8FF] p-4 text-[#173328]"
+            article.className="flex flex-col  gap-4 rounded-2xl border border-[#DEDCCB] bg-[#F0F8FF] p-4 text-[#173328]"
             const image = document.createElement("img");
             image.src = plant.image;
             image.alt = plant.name;
@@ -44,7 +44,7 @@ export  function affichagePlants(plantsData){
             modifier.textContent = "Modifier";
             modifier.className ="modifier rounded-lg bg-white px-3 py-2 text-sm text-[#2E7D32] hover:bg-[#DDE8C4]"
             modifier.dataset.id = plant.id;
-            
+
             const supprimer = document.createElement("button");
             supprimer.textContent = "Suprrimer";
             supprimer.className = "supprimer rounded-lg bg-white px-3 py-2 text-sm text-[#2E7D32] hover:bg-[#DDE8C4]"
@@ -53,7 +53,14 @@ export  function affichagePlants(plantsData){
     
 
             boutons.append(modifier, supprimer);
-            infos.append(titre, nomScientifique, category, quantity, prix, boutons);
+            infos.append(titre, nomScientifique, category, quantity);
+            if(plant.quantity <=5){
+                const stockCritique = document.createElement("p")
+                stockCritique.textContent ="Stock critique"
+                stockCritique.className ="stockCritique mt-2 rounded-full bg-red-100 px-3 py-1 text-sm font-medium text-amber-800"
+                infos.append(stockCritique)
+            }
+            infos.append(prix,boutons)
             article.append(image, infos);
             plants.append(article);
 
