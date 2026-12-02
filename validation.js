@@ -13,14 +13,13 @@ export function validation( plants, affichagePlants){
             alert("Le scientifique de la plante contient des caractères invalides");
             return;
         }
-        for (const plant of plants) {
-      if (plant.name.toLowerCase() === nom.value.trim().toLowerCase()) {
-        alert("Cette plante existe déjà.");
-        return;
-      }
-    }
+
+        const id = formPlante.dataset.id;
+
+        
 
     const nouvellePlante = {
+      id: Date.now(),
       name: nom.value.trim(),
       scientificName: scientifique.value.trim(),
       category: document.querySelector("#Catégorie").value,

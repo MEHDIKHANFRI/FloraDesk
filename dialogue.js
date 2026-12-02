@@ -5,6 +5,11 @@ export function dialogue(){
     const fermerDialog = document.querySelector("#fermerDialog");
     
     ouvrirDialogue.addEventListener("click", e=>{
+        const form = document.querySelector("#formPlante");
+        form.reset();
+        delete form.dataset.id;
+
+        document.querySelector("#titreDialogue").textContent = "Ajouter une plante";
         dialoge.showModal();
     })
     fermerDialog.addEventListener("click", e=>{

@@ -24,3 +24,36 @@
         dialogueGestion.close();
     })
 }
+export function modifier(plants){
+    const container = document .querySelector("#plants");
+    const dialog = document.querySelector("#dialogPlante");
+    const form = document.querySelector("#formPlante");
+
+    container.addEventListener("click", e=>{
+        const button = e.target.closest(".modifier");
+        if(!button) return;
+
+        const index = Number(button.dataset.index);
+        const id = button.dataset.id;
+        let plant;
+
+        for(const item of plants){
+            if(item.id== id){
+                plant = item
+                break
+            }
+        }
+
+        document.querySelector("#nomTitre").value = plant.name;
+        document.querySelector("#scientifique").value = plant.scientificName;
+        document.querySelector("#Catégorie").value = plant.category;
+        document.querySelector("#QuantiteForm").value = plant.quantity;
+        document.querySelector("#prix").value = plant.price;
+        document.querySelector("#image").value = plant.image;
+
+        form.dataset.id = id;
+        const titreDialogue = document.querySelector("#titreDialogue");
+        titreDialogue.textContent="Modifier une plante";
+        dialog.showModal();
+    })
+}

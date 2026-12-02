@@ -3,7 +3,7 @@ export  function affichagePlants(plantsData){
     if (!plants) return;
 
     plants.replaceChildren();
-    let index = 0;
+    
 
 
         for(const plant of plantsData){
@@ -42,18 +42,20 @@ export  function affichagePlants(plantsData){
 
             const modifier = document.createElement("button");
             modifier.textContent = "Modifier";
-           modifier.className ="modifier rounded-lg bg-white px-3 py-2 text-sm text-[#2E7D32] hover:bg-[#DDE8C4]"
-
+            modifier.className ="modifier rounded-lg bg-white px-3 py-2 text-sm text-[#2E7D32] hover:bg-[#DDE8C4]"
+            modifier.dataset.id = plant.id;
+            
             const supprimer = document.createElement("button");
             supprimer.textContent = "Suprrimer";
             supprimer.className = "supprimer rounded-lg bg-white px-3 py-2 text-sm text-[#2E7D32] hover:bg-[#DDE8C4]"
-            supprimer.dataset.index = index;
+            
+            supprimer.dataset.id = plant.id;
+    
 
             boutons.append(modifier, supprimer);
             infos.append(titre, nomScientifique, category, quantity, prix, boutons);
             article.append(image, infos);
             plants.append(article);
-            index++;
 
         }
 
