@@ -8,6 +8,7 @@ export function dialogue(){
         const form = document.querySelector("#formPlante");
         form.reset();
         delete form.dataset.id;
+        if (!dialoge) return;
 
         document.querySelector("#titreDialogue").textContent = "Ajouter une plante";
         dialoge.showModal();

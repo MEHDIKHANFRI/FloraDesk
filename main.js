@@ -23,3 +23,5 @@ supprimer(plants,affichagePlants);
 
 import{filter} from "./filtrage.js"
 filter(plants);
+
+import { loadweather, searchcity } from "./apiMeteo.js";
