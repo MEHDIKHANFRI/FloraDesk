@@ -29,6 +29,8 @@ if (document.querySelector("#plants")) {
   filter(plants);
 }
 
+import { tri } from "./sort.js";
+tri(plants);
 
 
 
