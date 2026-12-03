@@ -73,4 +73,13 @@ function conseil(temperature, vent , precipitation){
     }
 }
 
+export function searchcity(){
+    const form = document.querySelector("#meteoForm");
+    const cityInput = document.querySelector("#city");
+    if(!form) return;
 
+    form.addEventListener("submit", e=>{
+        e.preventDefault();
+        loadweather(cityInput.value.trim())
+    })
+}
