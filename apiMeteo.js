@@ -1,6 +1,6 @@
 export async function getweather(city)
 {
-    const api = `https://geocoding-api.open-meteo.com/v1/search?name=${city}&count=1&language=fr`;   
+    const api = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=fr`;   
     try{
         const response = await fetch(api);
         if(!response.ok){throw new Error()}
@@ -17,17 +17,19 @@ export async function getweather(city)
     }
 }
 export async function getforecast(longitude,latitude){
-    const api = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,rain,showers,snowfall,weather_code,cloud_cover,wind_speed_10m,wind_direction_10m&hourly=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation_probability,precipitation,rain,showers,snowfall,weather_code,cloud_cover,wind_speed_10m,wind_direction_10m,uv_index&daily=weather_code,temperature_2m_max,temperature_2m_min,apparent_temperature_max,apparent_temperature_min,sunrise,sunset,daylight_duration,sunshine_duration,uv_index_max,precipitation_sum,precipitation_probability_max,wind_speed_10m_max&forecast_days=7&timezone=auto`
-      try{  
-        const response = await fetch(api);
-        if(!response.ok){throw new  Error("Service météo indisponible")}
-        const results = await response.json();
-        console.log(results);
-        return results.current;
+    try{
+        const response = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,wind_speed_10m&daily=precipitation_sum&forecast_days=1&timezone=auto`)
+        if(!response.ok)
+            throw new Error(`HTTP Error ${response.status}`)
+        const data = await response.json()
+        console.log(data)
+        return {
+            ...data.current,
+            precipitation: data.daily.precipitation_sum[0]
+        }
     }
-    catch(error)
-    {
-        throw error;
+    catch(err){
+        throw err
     }
 }
 

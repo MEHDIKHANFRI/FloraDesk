@@ -36,7 +36,7 @@ export async function fetchdata(data) {
     } catch (error) {
     console.log(error.message);
 
-    if (aucunprojet) {
+    if (aucunPlants) {
         aucunPlants.classList.remove("hidden");
     }
     return [];
