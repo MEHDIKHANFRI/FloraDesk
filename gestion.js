@@ -1,3 +1,4 @@
+import { local } from "./data.js";
 export function ajouter(plants , affichagePlants , validation){
     const form = document.querySelector("#formPlante");
     const dialogue = document.querySelector("#dialogPlante");
@@ -33,7 +34,7 @@ export function ajouter(plants , affichagePlants , validation){
             plants.push(nouvellePlante);
             alert("La plante a été ajoutée.")
         }
-
+        local(plants);
         delete form.dataset.id;
         affichagePlants(plants);
         form.reset();
@@ -71,7 +72,7 @@ export function ajouter(plants , affichagePlants , validation){
         for (const plante of plantesRestantes) {
           plants.push(plante);
         }
-
+        local(plants);
         affichagePlants(plants);
         idSupprimer = null;
         dialogueGestion.close();
