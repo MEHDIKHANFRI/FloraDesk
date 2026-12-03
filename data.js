@@ -28,7 +28,7 @@ export async function fetchdata(data) {
         local(plants);
     }
 
-    if (aucunprojet) {
+    if (aucunPlants) {
         aucunPlants.classList.toggle("hidden", plants.length > 0);
     }
 
@@ -39,5 +39,6 @@ export async function fetchdata(data) {
     if (aucunprojet) {
         aucunPlants.classList.remove("hidden");
     }
+    return [];
   }
 }

@@ -63,10 +63,15 @@
                 </div>
                 <div class="grid gap-4 sm:grid-cols-2 mt-4">
                     <label for="nomTitre" class="rounded-lg border border-[#DEDCCB] px-3 py-2 text-center font-medium text-[#173328]">Nom plante</label>
-                    <input type="text" id="nomTitre" class="rounded-xl border border-[#DEDCCB] bg-white px-4 py-3" placeholder="Nom plante" required>
+                    <div>
+                        <input type="text" id="nomTitre" class="rounded-xl border border-[#DEDCCB] bg-white px-4 py-3" placeholder="Nom plante" required>
+                        <p id="erreurTitre" class="hidden text-red-500">Le nom contient des caractères invalides.</p>
+                    </div>
                     <label for="scientifique" class="rounded-lg border border-[#DEDCCB] px-3 py-2 text-center font-medium text-[#173328]">Nom scientifique</label>
-                    <input type="text" id="scientifique" class="rounded-xl border border-[#DEDCCB] bg-white px-4 py-3" placeholder="Nom scientifique" required>
-
+                    <div>
+                        <input type="text" id="scientifique" class="rounded-xl border border-[#DEDCCB] bg-white px-4 py-3" placeholder="Nom scientifique" required>
+                        <p id="erreurScientifique" class="hidden text-red-500">Le scientifique contient des caractères invalides.</p>
+                    </div>
                     <label for="Catégorie" class="rounded-lg border border-[#DEDCCB] px-3 py-2 text-center font-medium text-[#173328]">Catégorie</label>
                     <select name="Catégorie" id="Catégorie" class="rounded-xl border border-[#DEDCCB] bg-white px-4 py-3" required>
                         <option value="">Choisir une catégorie</option>
@@ -78,11 +83,15 @@
                     </select>
 
                     <label for="QuantiteForm" class="rounded-lg border border-[#DEDCCB] px-3 py-2 text-center font-medium text-[#173328]">Quantite</label>
-                    <input type="number" min="0" step="1" id="QuantiteForm" placeholder="Ex : 15" class="rounded-xl border border-[#DEDCCB] px-4 py-3" required>
-
+                     <div>   
+                        <input type="number" min="0" step="1" id="QuantiteForm" placeholder="Ex : 15" class="rounded-xl border border-[#DEDCCB] px-4 py-3" required>
+                        <p id="erreurQuantite" class="hidden text-red-500">Quantité invalide.</p>
+                    </div>
                     <label for="prix" class="rounded-lg border border-[#DEDCCB] px-3 py-2 text-center font-medium text-[#173328]">Prix unitaire (DH)</label>
-                    <input type="number" min="0" step="1" id="prix" placeholder="Ex : 50dh" class="rounded-xl border border-[#DEDCCB] px-4 py-3" required>
-
+                    <div>
+                        <input type="number" min="0" step="1" id="prix" placeholder="Ex : 50dh" class="rounded-xl border border-[#DEDCCB] px-4 py-3" required>
+                        <p id="erreurPrix" class="hidden text-red-500">Prix invalide.</p>
+                    </div>
                     <label for="image" class="rounded-lg border border-[#DEDCCB] px-3 py-2 text-center font-medium text-[#173328]">URL de l'image</label>
                     <input type="url" id="image" placeholder="https://exemple.com/plante.jpg" class="rounded-xl border border-[#DEDCCB] px-4 py-3">
                 </div>
