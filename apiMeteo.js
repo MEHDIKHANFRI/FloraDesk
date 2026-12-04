@@ -21,7 +21,7 @@ export async function getforecast(longitude,latitude){
         const response = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,wind_speed_10m&daily=precipitation_sum&forecast_days=1&timezone=auto`)
         if(!response.ok)
             throw new Error(`HTTP Error ${response.status}`)
-        const data = await response.json()
+        const data = await response.json();
         console.log(data)
         return {
             ...data.current,
@@ -51,7 +51,7 @@ export async function loadweather(city){
         vent.textContent = weatherData.wind_speed_10m;
         precipitation.textContent = weatherData.precipitation;
 
-        conseil(weatherData.temperature_2m,weatherData.wind_speed_10m,weatherData.precipitation);
+        conseil(weatherData.precipitation);
     } catch(error){
         erreurTexte.textContent = error.message;
     }finally{
@@ -59,20 +59,20 @@ export async function loadweather(city){
     }
 }
 
-function conseil(temperature, vent , precipitation){
-    const conseil = document.querySelector("#conseil");
+function conseil(rainProbability) {
+  const advice = document.querySelector("#conseil");
 
-    if(temperature >=35){
-        conseil.textContent = "Forte chaleur : surveiller l'hydratation des plantes."
-    }else if(temperature<=2){
-        conseil.textContent = "isque de gel : protéger les plantes fragiles."
-    }else if (vent>=40){
-        conseil.textContent = "Vent fort : mettre les plantes fragiles à l'abri."
-    }else if (precipitation>0){
-        conseil.textContent = "Risque de pluie : réduire l'arrosage extérieur."
-    }else{
-        conseil.textContent = "Conditions normales : maintenir l'arrosage habituel."
-    }
+  if (rainProbability <= 10) {
+    advice.textContent = "Temps sec : vérifiez l'humidité du sol et maintenez un arrosage régulier.";
+  } else if (rainProbability <= 30) {
+    advice.textContent = "Faible risque de pluie : surveillez les prévisions et l'humidité du sol.";
+  } else if (rainProbability <= 60) {
+    advice.textContent = "Risque modéré : adaptez l'arrosage aux précipitations attendues.";
+  } else if (rainProbability <= 80) {
+    advice.textContent = "Risque élevé : réduisez l'arrosage extérieur.";
+  } else {
+    advice.textContent = "Très fort risque de pluie : suspendez l'arrosage extérieur.";
+  }
 }
 
 export function searchcity(){

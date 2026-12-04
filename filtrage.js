@@ -4,6 +4,7 @@ export function filter(plants) {
   const recherche = document.querySelector("#recherche");
   const category = document.querySelector("#filtrageCategori");
   const trie = document.querySelector("#sort");
+  const aucunPlante = document.querySelector("#aucunPlante");
 
   if (!recherche || !category || !trie) return;
 
@@ -39,6 +40,10 @@ export function filter(plants) {
     }
 
     affichagePlants(resultat);
+
+    if (aucunPlante) {
+      aucunPlante.classList.toggle("hidden", resultat.length > 0);
+    }
   }
 
   recherche.addEventListener("input", filtrer);
