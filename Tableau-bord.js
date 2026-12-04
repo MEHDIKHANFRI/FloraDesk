@@ -14,17 +14,22 @@ export async function affichageTableBord() {
   let totalPrix = 0;
   const categories = [];
 
-  for (const plant of plants) {
-    totalStock += plant.quantity;
-    totalPrix += plant.price * plant.quantity;
+  const statistiques = plants.reduce((total, plant) => {
+      total.references++;
+      total.stock += plant.quantity;
+      total.prix += plant.price * plant.quantity;
 
-    if (!categories.includes(plant.category)) {
-      categories.push(plant.category);
-    }
-  }
+      if (!total.categories.includes(plant.category)) {
+        total.categories.push(plant.category);
+      }
 
-  Refvalue.textContent = plants.length;
-  stockValue.textContent = totalStock;
-  stockTotal.textContent = `${totalPrix} DH`;
-  stockCategorie.textContent = categories.length;
+      return total;
+    },
+    { references: 0, stock: 0, prix: 0, categories: [] }
+  );
+
+  Refvalue.textContent = statistiques.references;
+  stockValue.textContent = statistiques.stock;
+  stockTotal.textContent = `${statistiques.prix} DH`;
+  stockCategorie.textContent = statistiques.categories.length;
 }
