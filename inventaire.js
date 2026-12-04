@@ -38,7 +38,7 @@ export  function affichagePlants(plantsData){
             prix.className = "mt-2 font-semibold";
 
             const boutons = document.createElement("div");
-            boutons.className = "mt-4 flex gap-2";
+            boutons.className = "mt-4 flex flex-col gap-3 md:flex-row md:gap-3";
 
             const modifier = document.createElement("button");
             modifier.textContent = "Modifier";

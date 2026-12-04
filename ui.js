@@ -4,6 +4,6 @@ export function menu(){
      
     menu.addEventListener("click", e=>{
         mobileNav.classList.toggle("hidden");
-
+        mobileNav.classList.toggle("flex");
     })
 }
