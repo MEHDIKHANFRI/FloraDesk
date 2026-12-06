@@ -6,16 +6,15 @@ export function filter(plants) {
   const trie = document.querySelector("#sort");
   const aucunPlante = document.querySelector("#aucunPlante");
 
-  if (!recherche || !category || !trie) return;
+  if (!recherche) return;
 
   function filtrer() {
     const value = recherche.value.toLowerCase().trim();
     const categorie = category.value;
 
-    const resultat = plants.filter((plant) => {
+    const resultat = plants.filter(plant => {
       const nomCorrespond = plant.name.toLowerCase().includes(value);
-      const scientifiqueCorrespond =
-        plant.scientificName.toLowerCase().includes(value);
+      const scientifiqueCorrespond = plant.scientificName.toLowerCase().includes(value);
 
       return (
         (nomCorrespond || scientifiqueCorrespond) &&

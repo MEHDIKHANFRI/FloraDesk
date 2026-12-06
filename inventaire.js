@@ -30,12 +30,18 @@ export  function affichagePlants(plantsData){
             category.className ="rounded-full border border-[#2E7D32] px-3 py-1 text-sm text-[#2E7D32]";
            
             const quantity = document.createElement("p");
-            quantity.textContent= `Quantité : ${plant.quantity}`;
             quantity.className = "mt-3 text-sm";
+            const quantityNombre = document.createElement("span");
+            quantityNombre.className = "quantityNombre";
+            quantityNombre.textContent = plant.quantity;
+            quantity.append("Quantité : ", quantityNombre);
 
             const prix = document.createElement("p");
-            prix.textContent = `Prix : ${plant.price} DH`;
             prix.className = "mt-2 font-semibold";
+            const prixNombre = document.createElement("span");
+            prixNombre.className = "prixNombre";
+            prixNombre.textContent = plant.price;
+            prix.append("Prix : ", prixNombre, " DH");
 
             const boutons = document.createElement("div");
             boutons.className = "mt-4 flex flex-col gap-3 md:flex-row md:gap-3";

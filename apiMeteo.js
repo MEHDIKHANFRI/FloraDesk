@@ -54,6 +54,10 @@ export async function loadweather(city){
         conseil(weatherData.precipitation);
     } catch(error){
         erreurTexte.textContent = error.message;
+        ville.textContent="--";
+        temperature.textContent = "--";
+        vent.textContent = "--";
+        precipitation.textContent = "--";
     }finally{
         chargeTexte.hidden = true;
     }

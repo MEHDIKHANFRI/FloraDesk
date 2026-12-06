@@ -30,6 +30,6 @@ export async function affichageTableBord() {
 
   Refvalue.textContent = statistiques.references;
   stockValue.textContent = statistiques.stock;
-  stockTotal.textContent = `${statistiques.prix} DH`;
+  stockTotal.textContent = statistiques.prix;
   stockCategorie.textContent = statistiques.categories.length;
 }

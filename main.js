@@ -17,8 +17,10 @@ import{filter} from "./filtrage.js"
 
 
 import { loadweather, searchcity } from "./apiMeteo.js";
-searchcity();
-loadweather("Safi");
+if (document.querySelector("#meteoForm")) {
+  searchcity();
+  loadweather("Safi");
+}
 
 if (document.querySelector("#plants")) {
   affichagePlants(plants);
