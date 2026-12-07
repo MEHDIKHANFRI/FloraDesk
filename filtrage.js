@@ -49,5 +49,4 @@ export function filter(plants) {
   category.addEventListener("change", filtrer);
   trie.addEventListener("change", filtrer);
 
-  filtrer();
 }

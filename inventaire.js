@@ -9,6 +9,7 @@ export  function affichagePlants(plantsData){
         for(const plant of plantsData){
             const article = document.createElement("article");
             article.className="flex flex-col  gap-4 rounded-2xl border border-[#DEDCCB] bg-[#F0F8FF] p-4 text-[#173328]"
+            article.dataset.id = plant.id;
             const image = document.createElement("img");
             image.src = plant.image;
             image.alt = plant.name;

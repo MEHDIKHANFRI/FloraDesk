@@ -9,14 +9,8 @@ export async function fetchdata(data) {
     const storage = localStorage.getItem("floraDeskPlants");
 
     if (storage) {
-        try {
           plants = JSON.parse(storage);
-        } catch {
-          localStorage.removeItem("floraDeskPlants");
-        }
-    }
-
-    if (!plants) {
+    }else{
         const response = await fetch(data);
 
         if (!response.ok) {
