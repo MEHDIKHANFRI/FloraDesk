@@ -24,9 +24,10 @@ export async function getforecast(longitude,latitude){
         const data = await response.json();
         console.log(data)
         return {
-            ...data.current,
+            temperature_2m: data.current.temperature_2m,
+            wind_speed_10m: data.current.wind_speed_10m,
             precipitation: data.daily.precipitation_sum[0]
-        }
+        };
     }
     catch(err){
         throw err

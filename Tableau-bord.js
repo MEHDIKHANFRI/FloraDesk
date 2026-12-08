@@ -10,9 +10,6 @@ export async function affichageTableBord() {
 
   const plants = await fetchdata("./plants.json");
 
-  let totalStock = 0;
-  let totalPrix = 0;
-  const categories = [];
 
   const statistiques = plants.reduce((total, plant) => {
       total.references++;
